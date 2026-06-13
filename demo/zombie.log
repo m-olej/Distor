@@ -1,0 +1,10 @@
+  0.000 | [36m[WORKER_0:0][0m PID 74318  | SPAWN  -> Starting thread
+  0.001 | [36m[WORKER_0:0][0m PID 74318  | REQ   -> zombie acquiring lock
+  0.003 | [36m[WORKER_0:0][0m PID 74318  | GRANT -> fencing_token=1 (will die in 500ms)
+  0.003 | [36m[WORKER_0:0][0m PID 74318  | HOLD  -> holding lock... kill -9 expected in 500ms
+  0.000 | [35m[WORKER_1:0][0m PID 74321  | SPAWN  -> Starting thread
+  0.000 | [35m[WORKER_1:0][0m PID 74321  | REQ   -> waiting to acquire lock (zombie holds it)
+  0.800 | [91m[SCRIPT][0m              | KILL  -> kill -9 sent to zombie PID 74318
+  4.706 | [35m[WORKER_1:0][0m PID 74321  | GRANT -> fencing_token=2 (acquired after TTL eviction!)
+  4.909 | [35m[WORKER_1:0][0m PID 74321  | FREE  -> released lock
+  4.909 | [35m[WORKER_1:0][0m PID 74321  | DONE  -> survivor complete

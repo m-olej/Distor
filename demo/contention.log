@@ -1,0 +1,126 @@
+  0.000 | [36m[WORKER_0:1][0m PID 74256  | SPAWN  -> Starting thread
+  0.000 | [33m[WORKER_2:0][0m PID 74258  | SPAWN  -> Starting thread
+  0.000 | [35m[WORKER_1:1][0m PID 74257  | SPAWN  -> Starting thread
+  0.000 | [35m[WORKER_1:0][0m PID 74257  | SPAWN  -> Starting thread
+  0.000 | [33m[WORKER_2:1][0m PID 74258  | SPAWN  -> Starting thread
+  0.000 | [35m[WORKER_1:2][0m PID 74257  | SPAWN  -> Starting thread
+  0.000 | [36m[WORKER_0:0][0m PID 74256  | SPAWN  -> Starting thread
+  0.000 | [33m[WORKER_2:2][0m PID 74258  | SPAWN  -> Starting thread
+  0.000 | [36m[WORKER_0:2][0m PID 74256  | SPAWN  -> Starting thread
+  0.001 | [36m[WORKER_0:1][0m PID 74256  | REQ   -> iteration 1/3
+  0.000 | [35m[WORKER_1:0][0m PID 74257  | REQ   -> iteration 1/3
+  0.001 | [33m[WORKER_2:1][0m PID 74258  | REQ   -> iteration 1/3
+  0.000 | [35m[WORKER_1:1][0m PID 74257  | REQ   -> iteration 1/3
+  0.001 | [33m[WORKER_2:2][0m PID 74258  | REQ   -> iteration 1/3
+  0.001 | [33m[WORKER_2:0][0m PID 74258  | REQ   -> iteration 1/3
+  0.001 | [35m[WORKER_1:2][0m PID 74257  | REQ   -> iteration 1/3
+  0.001 | [36m[WORKER_0:2][0m PID 74256  | REQ   -> iteration 1/3
+  0.001 | [36m[WORKER_0:0][0m PID 74256  | REQ   -> iteration 1/3
+  0.003 | [33m[WORKER_2:2][0m PID 74258  | GRANT -> fencing_token=16 ttl=5000ms depth=1
+  0.154 | [33m[WORKER_2:2][0m PID 74258  | WORK  -> held lock for 150ms
+  0.157 | [33m[WORKER_2:2][0m PID 74258  | FREE  -> released lock
+  0.157 | [33m[WORKER_2:2][0m PID 74258  | REQ   -> iteration 2/3
+  0.157 | [36m[WORKER_0:1][0m PID 74256  | GRANT -> fencing_token=17 ttl=5000ms depth=1
+  0.308 | [36m[WORKER_0:1][0m PID 74256  | WORK  -> held lock for 150ms
+  0.310 | [36m[WORKER_0:1][0m PID 74256  | FREE  -> released lock
+  0.310 | [36m[WORKER_0:1][0m PID 74256  | REQ   -> iteration 2/3
+  0.310 | [33m[WORKER_2:1][0m PID 74258  | GRANT -> fencing_token=18 ttl=5000ms depth=1
+  0.461 | [33m[WORKER_2:1][0m PID 74258  | WORK  -> held lock for 150ms
+  0.464 | [33m[WORKER_2:1][0m PID 74258  | FREE  -> released lock
+  0.464 | [33m[WORKER_2:1][0m PID 74258  | REQ   -> iteration 2/3
+  0.464 | [36m[WORKER_0:2][0m PID 74256  | GRANT -> fencing_token=19 ttl=5000ms depth=1
+  0.615 | [36m[WORKER_0:2][0m PID 74256  | WORK  -> held lock for 150ms
+  0.618 | [36m[WORKER_0:2][0m PID 74256  | FREE  -> released lock
+  0.618 | [36m[WORKER_0:2][0m PID 74256  | REQ   -> iteration 2/3
+  0.618 | [33m[WORKER_2:0][0m PID 74258  | GRANT -> fencing_token=20 ttl=5000ms depth=1
+  0.769 | [33m[WORKER_2:0][0m PID 74258  | WORK  -> held lock for 150ms
+  0.772 | [33m[WORKER_2:0][0m PID 74258  | FREE  -> released lock
+  0.772 | [33m[WORKER_2:0][0m PID 74258  | REQ   -> iteration 2/3
+  0.772 | [35m[WORKER_1:2][0m PID 74257  | GRANT -> fencing_token=21 ttl=5000ms depth=1
+  0.923 | [35m[WORKER_1:2][0m PID 74257  | WORK  -> held lock for 150ms
+  0.924 | [35m[WORKER_1:2][0m PID 74257  | FREE  -> released lock
+  0.924 | [35m[WORKER_1:2][0m PID 74257  | REQ   -> iteration 2/3
+  0.924 | [35m[WORKER_1:0][0m PID 74257  | GRANT -> fencing_token=22 ttl=5000ms depth=1
+  1.076 | [35m[WORKER_1:0][0m PID 74257  | WORK  -> held lock for 150ms
+  1.079 | [35m[WORKER_1:0][0m PID 74257  | FREE  -> released lock
+  1.079 | [35m[WORKER_1:0][0m PID 74257  | REQ   -> iteration 2/3
+  1.079 | [36m[WORKER_0:0][0m PID 74256  | GRANT -> fencing_token=23 ttl=5000ms depth=1
+  1.230 | [36m[WORKER_0:0][0m PID 74256  | WORK  -> held lock for 150ms
+  1.233 | [36m[WORKER_0:0][0m PID 74256  | FREE  -> released lock
+  1.233 | [36m[WORKER_0:0][0m PID 74256  | REQ   -> iteration 2/3
+  1.233 | [35m[WORKER_1:1][0m PID 74257  | GRANT -> fencing_token=24 ttl=5000ms depth=1
+  1.384 | [35m[WORKER_1:1][0m PID 74257  | WORK  -> held lock for 150ms
+  1.386 | [35m[WORKER_1:1][0m PID 74257  | FREE  -> released lock
+  1.386 | [35m[WORKER_1:1][0m PID 74257  | REQ   -> iteration 2/3
+  1.386 | [33m[WORKER_2:2][0m PID 74258  | GRANT -> fencing_token=25 ttl=5000ms depth=1
+  1.537 | [33m[WORKER_2:2][0m PID 74258  | WORK  -> held lock for 150ms
+  1.539 | [33m[WORKER_2:2][0m PID 74258  | FREE  -> released lock
+  1.540 | [33m[WORKER_2:2][0m PID 74258  | REQ   -> iteration 3/3
+  1.540 | [36m[WORKER_0:1][0m PID 74256  | GRANT -> fencing_token=26 ttl=5000ms depth=1
+  1.690 | [36m[WORKER_0:1][0m PID 74256  | WORK  -> held lock for 150ms
+  1.693 | [36m[WORKER_0:1][0m PID 74256  | FREE  -> released lock
+  1.693 | [36m[WORKER_0:1][0m PID 74256  | REQ   -> iteration 3/3
+  1.693 | [33m[WORKER_2:1][0m PID 74258  | GRANT -> fencing_token=27 ttl=5000ms depth=1
+  1.845 | [33m[WORKER_2:1][0m PID 74258  | WORK  -> held lock for 150ms
+  1.847 | [33m[WORKER_2:1][0m PID 74258  | FREE  -> released lock
+  1.847 | [33m[WORKER_2:1][0m PID 74258  | REQ   -> iteration 3/3
+  1.848 | [36m[WORKER_0:2][0m PID 74256  | GRANT -> fencing_token=28 ttl=5000ms depth=1
+  1.998 | [36m[WORKER_0:2][0m PID 74256  | WORK  -> held lock for 150ms
+  2.001 | [36m[WORKER_0:2][0m PID 74256  | FREE  -> released lock
+  2.001 | [36m[WORKER_0:2][0m PID 74256  | REQ   -> iteration 3/3
+  2.001 | [33m[WORKER_2:0][0m PID 74258  | GRANT -> fencing_token=29 ttl=5000ms depth=1
+  2.152 | [33m[WORKER_2:0][0m PID 74258  | WORK  -> held lock for 150ms
+  2.154 | [33m[WORKER_2:0][0m PID 74258  | FREE  -> released lock
+  2.154 | [33m[WORKER_2:0][0m PID 74258  | REQ   -> iteration 3/3
+  2.154 | [35m[WORKER_1:2][0m PID 74257  | GRANT -> fencing_token=30 ttl=5000ms depth=1
+  2.305 | [35m[WORKER_1:2][0m PID 74257  | WORK  -> held lock for 150ms
+  2.308 | [35m[WORKER_1:2][0m PID 74257  | FREE  -> released lock
+  2.308 | [35m[WORKER_1:2][0m PID 74257  | REQ   -> iteration 3/3
+  2.308 | [35m[WORKER_1:0][0m PID 74257  | GRANT -> fencing_token=31 ttl=5000ms depth=1
+  2.458 | [35m[WORKER_1:0][0m PID 74257  | WORK  -> held lock for 150ms
+  2.461 | [35m[WORKER_1:0][0m PID 74257  | FREE  -> released lock
+  2.461 | [35m[WORKER_1:0][0m PID 74257  | REQ   -> iteration 3/3
+  2.461 | [36m[WORKER_0:0][0m PID 74256  | GRANT -> fencing_token=32 ttl=5000ms depth=1
+  2.612 | [36m[WORKER_0:0][0m PID 74256  | WORK  -> held lock for 150ms
+  2.614 | [36m[WORKER_0:0][0m PID 74256  | FREE  -> released lock
+  2.614 | [36m[WORKER_0:0][0m PID 74256  | REQ   -> iteration 3/3
+  2.614 | [35m[WORKER_1:1][0m PID 74257  | GRANT -> fencing_token=33 ttl=5000ms depth=1
+  2.766 | [35m[WORKER_1:1][0m PID 74257  | WORK  -> held lock for 150ms
+  2.769 | [35m[WORKER_1:1][0m PID 74257  | FREE  -> released lock
+  2.769 | [35m[WORKER_1:1][0m PID 74257  | REQ   -> iteration 3/3
+  2.769 | [33m[WORKER_2:2][0m PID 74258  | GRANT -> fencing_token=34 ttl=5000ms depth=1
+  2.920 | [33m[WORKER_2:2][0m PID 74258  | WORK  -> held lock for 150ms
+  2.922 | [33m[WORKER_2:2][0m PID 74258  | FREE  -> released lock
+  2.922 | [33m[WORKER_2:2][0m PID 74258  | DONE  -> scenario complete
+  2.922 | [36m[WORKER_0:1][0m PID 74256  | GRANT -> fencing_token=35 ttl=5000ms depth=1
+  3.073 | [36m[WORKER_0:1][0m PID 74256  | WORK  -> held lock for 150ms
+  3.076 | [36m[WORKER_0:1][0m PID 74256  | FREE  -> released lock
+  3.076 | [36m[WORKER_0:1][0m PID 74256  | DONE  -> scenario complete
+  3.076 | [33m[WORKER_2:1][0m PID 74258  | GRANT -> fencing_token=36 ttl=5000ms depth=1
+  3.227 | [33m[WORKER_2:1][0m PID 74258  | WORK  -> held lock for 150ms
+  3.230 | [33m[WORKER_2:1][0m PID 74258  | FREE  -> released lock
+  3.230 | [33m[WORKER_2:1][0m PID 74258  | DONE  -> scenario complete
+  3.230 | [36m[WORKER_0:2][0m PID 74256  | GRANT -> fencing_token=37 ttl=5000ms depth=1
+  3.381 | [36m[WORKER_0:2][0m PID 74256  | WORK  -> held lock for 150ms
+  3.384 | [36m[WORKER_0:2][0m PID 74256  | FREE  -> released lock
+  3.384 | [36m[WORKER_0:2][0m PID 74256  | DONE  -> scenario complete
+  3.384 | [33m[WORKER_2:0][0m PID 74258  | GRANT -> fencing_token=38 ttl=5000ms depth=1
+  3.535 | [33m[WORKER_2:0][0m PID 74258  | WORK  -> held lock for 150ms
+  3.536 | [33m[WORKER_2:0][0m PID 74258  | FREE  -> released lock
+  3.536 | [33m[WORKER_2:0][0m PID 74258  | DONE  -> scenario complete
+  3.536 | [35m[WORKER_1:2][0m PID 74257  | GRANT -> fencing_token=39 ttl=5000ms depth=1
+  3.688 | [35m[WORKER_1:2][0m PID 74257  | WORK  -> held lock for 150ms
+  3.691 | [35m[WORKER_1:2][0m PID 74257  | FREE  -> released lock
+  3.691 | [35m[WORKER_1:2][0m PID 74257  | DONE  -> scenario complete
+  3.691 | [35m[WORKER_1:0][0m PID 74257  | GRANT -> fencing_token=40 ttl=5000ms depth=1
+  3.842 | [35m[WORKER_1:0][0m PID 74257  | WORK  -> held lock for 150ms
+  3.844 | [35m[WORKER_1:0][0m PID 74257  | FREE  -> released lock
+  3.844 | [35m[WORKER_1:0][0m PID 74257  | DONE  -> scenario complete
+  3.844 | [36m[WORKER_0:0][0m PID 74256  | GRANT -> fencing_token=41 ttl=5000ms depth=1
+  3.995 | [36m[WORKER_0:0][0m PID 74256  | WORK  -> held lock for 150ms
+  3.997 | [36m[WORKER_0:0][0m PID 74256  | FREE  -> released lock
+  3.998 | [36m[WORKER_0:0][0m PID 74256  | DONE  -> scenario complete
+  3.998 | [35m[WORKER_1:1][0m PID 74257  | GRANT -> fencing_token=42 ttl=5000ms depth=1
+  4.149 | [35m[WORKER_1:1][0m PID 74257  | WORK  -> held lock for 150ms
+  4.151 | [35m[WORKER_1:1][0m PID 74257  | FREE  -> released lock
+  4.151 | [35m[WORKER_1:1][0m PID 74257  | DONE  -> scenario complete

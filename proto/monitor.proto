@@ -1,0 +1,120 @@
+syntax = "proto3";
+
+package distributed_monitor.v1;
+
+// ====================================================================
+// 1. Core Identity & State Messages
+// ====================================================================
+
+// Uniquely identifies a specific thread of execution across the entire distributed system.
+// Crucial for supporting Reentrancy (recursive locking).
+message ExecutionContext {
+  string host_id = 1;      // e.g., "node-alpha-42"
+  uint32 process_id = 2;   // Local OS Process ID
+  uint64 thread_id = 3;    // Local OS Thread ID
+}
+
+// Identifies the distributed monitor/resource being accessed.
+message MonitorId {
+  string namespace = 1;    // e.g., "production-cluster"
+  string name = 2;         // e.g., "resource-db-lock"
+}
+
+// ====================================================================
+// 2. Lock Acquisition & Release
+// ====================================================================
+
+message AcquireRequest {
+  MonitorId monitor = 1;
+  ExecutionContext context = 2; 
+  uint32 timeout_ms = 3; // How long the client is willing to block waiting for the lock
+  string idempotency_key = 4; // Distinguishes retries from recursive reentrancy.
+}
+
+message AcquireResponse {
+  uint64 lease_id = 1;     // Monotically increasing fencing token identifying the resource acquisition session
+  uint32 ttl_ms = 2;       // Time-To-Live before the daemon auto-revokes the lock
+  uint32 reentrancy_depth = 3; // Returns > 1 if the thread already held the lock
+}
+
+message ReleaseRequest {
+  MonitorId monitor = 1;
+  ExecutionContext context = 2;
+  uint64 lease_id = 3;
+  string idempotency_key = 4;
+}
+
+message ReleaseResponse {
+  bool success = 1;
+  uint32 remaining_depth = 2; // Returns 0 when the lock is fully released
+}
+
+// ====================================================================
+// 3. Lease Maintenance (Heartbeats)
+// ====================================================================
+
+message HeartbeatRequest {
+  MonitorId monitor = 1;
+  uint64 lease_id = 2;
+}
+
+message HeartbeatResponse {
+  bool is_valid = 1;       // False if the network partitioned and the lease was revoked
+  uint32 next_ttl_ms = 2;
+}
+
+// ====================================================================
+// 4. Condition Variables (Mesa Semantics)
+// ====================================================================
+
+message WaitRequest {
+  MonitorId monitor = 1;
+  ExecutionContext context = 2;
+  string condition_name = 3; // Multiple conditions can exist per monitor
+  uint64 lease_id = 4;       // Must prove lock ownership to wait
+}
+
+message WaitWakeup {
+  // Streaming response. The daemon only sends this once it has 
+  // successfully RE-ACQUIRED the lock for this context after a signal.
+  uint64 new_lease_id = 1;
+  uint32 new_ttl_ms = 2;
+}
+
+message SignalRequest {
+  MonitorId monitor = 1;
+  string condition_name = 2;
+  bool signal_all = 3;       // True for broadcast(), False for signal()
+  uint64 lease_id = 4;       // Must prove lock ownership to signal
+  string idempotency_key = 5; // Prevents double-signaling on retry
+}
+
+message SignalResponse {
+  uint32 threads_woken = 1;
+}
+
+// ====================================================================
+// 5. The RPC Service Definition
+// ====================================================================
+
+service LocalMonitorDaemon {
+  // Attempts to acquire the lock. Blocks (via gRPC timeout) until available.
+  rpc AcquireLock(AcquireRequest) returns (AcquireResponse);
+
+  // Releases the lock or decrements the reentrancy counter.
+  rpc ReleaseLock(ReleaseRequest) returns (ReleaseResponse);
+
+  // Background stream kept alive by the Rust client to maintain the lease.
+  // Using a bidirectional stream is highly efficient over UDS.
+  rpc MaintainLease(stream HeartbeatRequest) returns (stream HeartbeatResponse);
+
+  // Condition Synchronization. 
+  // The client calls this, dropping the lock server-side.
+  // The server holds the request open, returning a WaitWakeup ONLY when 
+  // the thread has been signaled AND the server has re-acquired the lock for it.
+  rpc WaitCondition(WaitRequest) returns (stream WaitWakeup);
+
+  // Signals one or all waiting threads to move from the condition queue 
+  // back to the lock entry queue (Mesa semantics).
+  rpc SignalCondition(SignalRequest) returns (SignalResponse);
+}

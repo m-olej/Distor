@@ -1,0 +1,11 @@
+  0.000 | [36m[WORKER_0:0][0m PID 74236  | SPAWN  -> Starting thread
+  0.001 | [36m[WORKER_0:0][0m PID 74236  | REQ   -> outer acquire
+  0.003 | [36m[WORKER_0:0][0m PID 74236  | GRANT -> fencing_token=1 depth=1
+  0.003 | [36m[WORKER_0:0][0m PID 74236  | REQ   -> inner acquire (reentrant)
+  0.004 | [36m[WORKER_0:0][0m PID 74236  | GRANT -> fencing_token=1 depth=2
+  0.004 | [36m[WORKER_0:0][0m PID 74236  | REQ   -> innermost acquire (reentrant)
+  0.005 | [36m[WORKER_0:0][0m PID 74236  | GRANT -> fencing_token=1 depth=3
+  0.156 | [36m[WORKER_0:0][0m PID 74236  | FREE  -> release depth 3 -> 2
+  0.158 | [36m[WORKER_0:0][0m PID 74236  | FREE  -> release depth 2 -> 1
+  0.160 | [36m[WORKER_0:0][0m PID 74236  | FREE  -> release depth 1 -> 0 (fully released)
+  0.161 | [36m[WORKER_0:0][0m PID 74236  | DONE  -> reentrancy scenario complete

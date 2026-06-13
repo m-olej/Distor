@@ -1,0 +1,69 @@
+  0.000 | [36m[WORKER_0:0][0m PID 74289  | SPAWN  -> Starting thread
+  0.000 | [36m[WORKER_0:1][0m PID 74289  | SPAWN  -> Starting thread
+  0.000 | [35m[WORKER_1:1][0m PID 74287  | SPAWN  -> Starting thread
+  0.000 | [33m[WORKER_2:0][0m PID 74288  | SPAWN  -> Starting thread
+  0.000 | [33m[WORKER_2:1][0m PID 74288  | SPAWN  -> Starting thread
+  0.000 | [35m[WORKER_1:2][0m PID 74287  | SPAWN  -> Starting thread
+  0.000 | [36m[WORKER_0:2][0m PID 74289  | SPAWN  -> Starting thread
+  0.000 | [35m[WORKER_1:0][0m PID 74287  | SPAWN  -> Starting thread
+  0.000 | [33m[WORKER_2:2][0m PID 74288  | SPAWN  -> Starting thread
+  0.000 | [35m[WORKER_1:2][0m PID 74287  | REQ   -> consumer acquiring lock
+  0.000 | [33m[WORKER_2:2][0m PID 74288  | REQ   -> consumer acquiring lock
+  0.000 | [35m[WORKER_1:1][0m PID 74287  | REQ   -> consumer acquiring lock
+  0.000 | [33m[WORKER_2:1][0m PID 74288  | REQ   -> consumer acquiring lock
+  0.000 | [35m[WORKER_1:0][0m PID 74287  | REQ   -> consumer acquiring lock
+  0.000 | [33m[WORKER_2:0][0m PID 74288  | REQ   -> consumer acquiring lock
+  0.003 | [33m[WORKER_2:0][0m PID 74288  | GRANT -> fencing_token=1
+  0.003 | [33m[WORKER_2:0][0m PID 74288  | WAIT  -> waiting on data-ready condition
+  0.006 | [35m[WORKER_1:1][0m PID 74287  | GRANT -> fencing_token=2
+  0.006 | [35m[WORKER_1:1][0m PID 74287  | WAIT  -> waiting on data-ready condition
+  0.007 | [33m[WORKER_2:1][0m PID 74288  | GRANT -> fencing_token=3
+  0.007 | [33m[WORKER_2:1][0m PID 74288  | WAIT  -> waiting on data-ready condition
+  0.007 | [35m[WORKER_1:2][0m PID 74287  | GRANT -> fencing_token=4
+  0.007 | [35m[WORKER_1:2][0m PID 74287  | WAIT  -> waiting on data-ready condition
+  0.008 | [35m[WORKER_1:0][0m PID 74287  | GRANT -> fencing_token=5
+  0.008 | [35m[WORKER_1:0][0m PID 74287  | WAIT  -> waiting on data-ready condition
+  0.009 | [33m[WORKER_2:2][0m PID 74288  | GRANT -> fencing_token=6
+  0.009 | [33m[WORKER_2:2][0m PID 74288  | WAIT  -> waiting on data-ready condition
+  0.502 | [36m[WORKER_0:1][0m PID 74289  | REQ   -> producer acquiring lock
+  0.502 | [36m[WORKER_0:0][0m PID 74289  | REQ   -> producer acquiring lock
+  0.502 | [36m[WORKER_0:2][0m PID 74289  | REQ   -> producer acquiring lock
+  0.505 | [36m[WORKER_0:1][0m PID 74289  | GRANT -> fencing_token=7
+  0.505 | [36m[WORKER_0:1][0m PID 74289  | WORK  -> producing data...
+  0.712 | [36m[WORKER_0:1][0m PID 74289  | SIG   -> broadcast data-ready, woke 6 consumers
+  0.714 | [36m[WORKER_0:1][0m PID 74289  | FREE  -> producer released lock
+  0.714 | [36m[WORKER_0:1][0m PID 74289  | DONE  -> producer complete
+  0.714 | [36m[WORKER_0:2][0m PID 74289  | GRANT -> fencing_token=8
+  0.714 | [36m[WORKER_0:2][0m PID 74289  | WORK  -> producing data...
+  0.917 | [36m[WORKER_0:2][0m PID 74289  | SIG   -> broadcast data-ready, woke 0 consumers
+  0.918 | [36m[WORKER_0:2][0m PID 74289  | FREE  -> producer released lock
+  0.918 | [36m[WORKER_0:2][0m PID 74289  | DONE  -> producer complete
+  0.918 | [36m[WORKER_0:0][0m PID 74289  | GRANT -> fencing_token=9
+  0.918 | [36m[WORKER_0:0][0m PID 74289  | WORK  -> producing data...
+  1.121 | [36m[WORKER_0:0][0m PID 74289  | SIG   -> broadcast data-ready, woke 0 consumers
+  1.123 | [36m[WORKER_0:0][0m PID 74289  | FREE  -> producer released lock
+  1.123 | [36m[WORKER_0:0][0m PID 74289  | DONE  -> producer complete
+  1.125 | [33m[WORKER_2:0][0m PID 74288  | WAKE  -> woken! new fencing_token=10 ttl=5000ms
+  1.225 | [33m[WORKER_2:0][0m PID 74288  | WORK  -> consuming data...
+  1.228 | [33m[WORKER_2:0][0m PID 74288  | FREE  -> consumer released lock
+  1.228 | [35m[WORKER_1:1][0m PID 74287  | WAKE  -> woken! new fencing_token=11 ttl=5000ms
+  1.228 | [33m[WORKER_2:0][0m PID 74288  | DONE  -> consumer complete
+  1.329 | [35m[WORKER_1:1][0m PID 74287  | WORK  -> consuming data...
+  1.332 | [33m[WORKER_2:1][0m PID 74288  | WAKE  -> woken! new fencing_token=12 ttl=5000ms
+  1.331 | [35m[WORKER_1:1][0m PID 74287  | FREE  -> consumer released lock
+  1.332 | [35m[WORKER_1:1][0m PID 74287  | DONE  -> consumer complete
+  1.432 | [33m[WORKER_2:1][0m PID 74288  | WORK  -> consuming data...
+  1.434 | [35m[WORKER_1:2][0m PID 74287  | WAKE  -> woken! new fencing_token=13 ttl=5000ms
+  1.434 | [33m[WORKER_2:1][0m PID 74288  | FREE  -> consumer released lock
+  1.434 | [33m[WORKER_2:1][0m PID 74288  | DONE  -> consumer complete
+  1.535 | [35m[WORKER_1:2][0m PID 74287  | WORK  -> consuming data...
+  1.537 | [35m[WORKER_1:0][0m PID 74287  | WAKE  -> woken! new fencing_token=14 ttl=5000ms
+  1.537 | [35m[WORKER_1:2][0m PID 74287  | FREE  -> consumer released lock
+  1.537 | [35m[WORKER_1:2][0m PID 74287  | DONE  -> consumer complete
+  1.638 | [35m[WORKER_1:0][0m PID 74287  | WORK  -> consuming data...
+  1.641 | [35m[WORKER_1:0][0m PID 74287  | FREE  -> consumer released lock
+  1.641 | [35m[WORKER_1:0][0m PID 74287  | DONE  -> consumer complete
+  1.641 | [33m[WORKER_2:2][0m PID 74288  | WAKE  -> woken! new fencing_token=15 ttl=5000ms
+  1.743 | [33m[WORKER_2:2][0m PID 74288  | WORK  -> consuming data...
+  1.746 | [33m[WORKER_2:2][0m PID 74288  | FREE  -> consumer released lock
+  1.746 | [33m[WORKER_2:2][0m PID 74288  | DONE  -> consumer complete

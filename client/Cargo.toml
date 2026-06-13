@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "distor-core",
+    "distor-demo"
+]
+resolver = "2"
